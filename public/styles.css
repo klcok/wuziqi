@@ -1,0 +1,74 @@
+/* 自定义样式 */
+canvas {
+    background-color: #D2691E;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* 游戏状态样式 */
+.player-black {
+    color: #1a1a1a;
+}
+
+.player-white {
+    color: #6a6a6a;
+}
+
+.win-message {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.lose-message {
+    background-color: #F44336;
+    color: white;
+}
+
+.draw-message {
+    background-color: #FF9800;
+    color: white;
+}
+
+/* 按钮悬停效果 */
+button {
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 模态框动画 */
+.modal {
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    #gameBoard {
+        width: 350px !important;
+        height: 350px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #gameBoard {
+        width: 300px !important;
+        height: 300px !important;
+    }
+}

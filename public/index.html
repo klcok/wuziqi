@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋游戏</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚫</text></svg>">
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    <header class="bg-blue-600 text-white shadow-md">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <h1 class="text-xl font-bold">五子棋游戏</h1>
+                <button id="settingsBtn" class="bg-blue-500 hover:bg-blue-700 px-3 py-1 rounded transition-colors">
+                    <svg class="w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c-.94 1.543.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c.94-1.543-.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-6">
+        <div class="flex flex-col lg:flex-row gap-6">
+            <!-- 游戏棋盘区域 -->
+            <section class="flex-grow flex justify-center">
+                <div class="bg-white rounded-lg shadow-lg p-4">
+                    <canvas id="gameBoard" width="450" height="450" class="cursor-pointer"></canvas>
+                </div>
+            </section>
+
+            <!-- 游戏控制和信息区域 -->
+            <aside class="lg:w-80">
+                <!-- 游戏状态 -->
+                <div class="bg-white rounded-lg shadow-md p-4 mb-4">
+                    <h2 class="text-lg font-semibold mb-3 text-gray-800">游戏状态</h2>
+                    <div id="gameStatus" class="text-center py-2 px-4 rounded-md bg-gray-100 font-medium">
+                        <span id="currentPlayer">黑子</span>回合
+                    </div>
+                    <div id="gameResult" class="mt-4 hidden">
+                        <div class="text-center py-3 px-4 rounded-lg font-bold text-lg"></div>
+                    </div>
+                </div>
+
+                <!-- 游戏控制 -->
+                <div class="bg-white rounded-lg shadow-md p-4 mb-4">
+                    <h2 class="text-lg font-semibold mb-3 text-gray-800">游戏控制</h2>
+                    <div class="space-y-3">
+                        <button id="newGameBtn" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded transition-colors">
+                            新游戏
+                        </button>
+                        <button id="undoBtn" class="w-full bg-gray-500 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            悔棋
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AI设置 -->
+                <div class="bg-white rounded-lg shadow-md p-4 mb-4">
+                    <h2 class="text-lg font-semibold mb-3 text-gray-800">AI设置</h2>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="difficulty" value="easy" class="mr-2" checked>
+                            <span>简单</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="difficulty" value="medium" class="mr-2">
+                            <span>中等</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="difficulty" value="hard" class="mr-2">
+                            <span>困难</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 游戏说明 -->
+                <div class="bg-white rounded-lg shadow-md p-4">
+                    <h2 class="text-lg font-semibold mb-3 text-gray-800">游戏规则</h2>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>黑子先手，白子后手</li>
+                        <li>点击棋盘空位落子</li>
+                        <li>先连成五子的一方获胜</li>
+                        <li>可选择不同难度与AI对战</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- 设置模态框 -->
+    <div id="settingsModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-xl p-6 m-4 max-w-md w-full">
+            <h3 class="text-lg font-semibold mb-4">游戏设置</h3>
+            <div class="space-y-4">
+                <div>
+                    <h4 class="font-medium mb-2">先手方</h4>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="firstPlayer" value="human" class="mr-2" checked>
+                            <span>玩家先手</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="firstPlayer" value="ai" class="mr-2">
+                            <span>AI先手</span>
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-2">音效</h4>
+                    <label class="flex items-center">
+                        <input type="checkbox" id="soundToggle" class="mr-2" checked>
+                        <span>启用游戏音效</span>
+                    </label>
+                </div>
+            </div>
+            <div class="flex justify-end mt-6 space-x-3">
+                <button id="cancelSettings" class="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">
+                    取消
+                </button>
+                <button id="saveSettings" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors">
+                    保存
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
